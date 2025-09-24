@@ -5,7 +5,7 @@ import Paper from '@mui/material/Paper';
 import Table from '../components/shared/Table';
 import AppointmentInfo from '../components/shared/Drawer';
 import { Button, Divider, Stack } from '@mui/material';
-import { Appointments } from '../utils/constant';
+import { Appointments, columns } from '../utils/constant';
 import Pie from '../components/ui/PieGraph';
 
 const Tablepage = () => {
@@ -18,7 +18,6 @@ const Tablepage = () => {
         start: new Date(rowData.starttime),
         end: new Date(rowData.endtime),
       };
-
         setSelectedInfo(parsedData);
         setOpenInfo(true);
       };
@@ -30,7 +29,7 @@ const Tablepage = () => {
 
   return (
     <>
-      <Paper elevation={10} sx={{display: {xs: 'none', md:'flex'}, flexDirection: 'column', width: '50%', height: '100%', gap: 1, p: 1, mr: 1}}>
+      <Paper elevation={10} sx={{display: {xs: 'none', md:'flex'}, flexDirection: 'column', flex: .5, height: '100%', gap: 1, p: 1, mr: 1}}>
         <Box sx={{ px: 1 }}>
           <Typography variant='h6'>Dashboard</Typography>
           <Typography variant='caption' color='primary.sub'>
@@ -81,7 +80,7 @@ const Tablepage = () => {
       <Paper elevation={10} sx={{
           display: 'flex',
           flexDirection: 'column',
-          width: '100%', 
+          flex: 1,
           height: '100%', 
           p: 1
           }}>
@@ -118,6 +117,10 @@ const Tablepage = () => {
               </Stack>
 
             <Divider />
+
+              <Typography variant='h6'>
+                {selectedInfo?.office || 'No Title'}
+              </Typography>
 
               <Typography variant='h4'>
                 {selectedInfo?.purpose || 'No Title'}
@@ -183,58 +186,4 @@ const Tablepage = () => {
   )
 }
 
-const dateToday = new Date().toLocaleDateString('en-US', {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric'
-});
-
 export default Tablepage
-
-const columns = [
-  {
-    field: 'fullName',
-    headerName: 'Full name',
-    description: 'This column has a value getter and is not sortable.',
-    sortable: false,
-    flex: 1,
-    valueGetter: (value, row) => `${row.firstname || ''} ${row.lastname || ''}`,
-  }, 
-  // {
-  //   field: 'email',
-  //   headerName: 'Email',
-  //   flex: 1,
-  //   editable: false,
-  // },
-  // {
-  //   field: 'address',
-  //   headerName: 'Address',
-  //   flex: 1,
-  //   editable: false,
-  // },
-  {
-    field: 'purpose',
-    headerName: 'Purpose',
-    flex: 1,
-    editable: false,
-  },
-  {
-    field: 'starttime',
-    headerName: 'Start Date & Time',
-    flex: 1,
-    editable: false,
-  },
-  {
-    field: 'endtime',
-    headerName: 'End Date & Time',
-    flex: 1,
-    editable: false,
-  }, 
-  {
-    field: 'status',
-    headerName: 'status',
-    flex: .5,
-    editable: false,
-  }
-];

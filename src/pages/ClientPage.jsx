@@ -61,6 +61,8 @@ const ClientPage = () => {
 
   const today = dayjs();
   const oneMonthFromNow = dayjs().add(1, 'month');
+  const minTime = dayjs().hour(8).minute(0);   // 8:00 AM
+  const maxTime = dayjs().hour(16).minute(0);  // 4:00 PM
 
   return (
     <>
@@ -151,7 +153,7 @@ const ClientPage = () => {
             Basic Info
           </Typography>
 
-            <Stack direction={'row'} gap={1}>            
+            <Stack direction={{xs: 'column', md:'row'}} gap={1} sx={{mb: 1}}>            
                 <TextField
                   placeholder="First name"
                   fullWidth
@@ -221,11 +223,14 @@ const ClientPage = () => {
                 <Stack gap={1} sx={{py: 1}}>
                 <MobileDateTimePicker 
                   label="Start Date and Time" 
-                  defaultValue={today}
+                  // defaultValue={today}
                   shouldDisableDate={isWeekend}
                   minDate={today}
                   maxDate={oneMonthFromNow}
-                        />
+                  minTime={minTime} // 8:00 AM
+                  maxTime={maxTime} // 4:00 PM
+                />
+
                 {/* <MobileDateTimePicker 
                   label="End Date and Time" 
                   defaultValue={today}

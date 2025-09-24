@@ -30,6 +30,7 @@ const AppointmentCalendar = () => {
         extendedProps: {
           description: appointment.description,
           purpose: appointment.purpose,
+          office: appointment.office,
           email: appointment.email,
           firstname: appointment.firstname,
           lastname: appointment.lastname,
@@ -47,6 +48,7 @@ const AppointmentCalendar = () => {
       title: event.title,
       description: event.extendedProps.description,
       purpose: event.extendedProps.purpose,
+      office: event.extendedProps.office,
         firstname: event.extendedProps.firstname,
         lastname: event.extendedProps.lastname,
       email: event.extendedProps.email,
@@ -112,6 +114,10 @@ const AppointmentCalendar = () => {
                 </Stack>
 
                 <Divider />
+
+              <Typography variant='h6'>
+                {selectedInfo?.office || 'No Title'}
+              </Typography>
 
                 <Typography variant='h4'>
                   {selectedInfo?.purpose || 'No Title'}
