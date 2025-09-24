@@ -1,0 +1,19 @@
+.nav-link {
+  text-decoration: none;
+  box-sizing: border-box;
+  padding: 10px;
+  color: #808080;
+
+  &.active {
+    // color: #1a237e;
+    color: #347433;
+    background-color: #f2f5f7;
+  }
+}
+
+
+.fc-day-today {
+  background-color: #3474338a !important; /* light pastel green */
+  color: white;
+  font-weight: bold;
+}
